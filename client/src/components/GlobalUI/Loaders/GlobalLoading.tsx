@@ -10,7 +10,9 @@ const loaderMap: Record<LoadingType, ComponentType> = {
 
 const GlobalLoading = () => {
   const activeLoader = useReduxState("selectActiveLoader");
-  return activeLoader ? createElement(loaderMap[activeLoader]) : null;
+  if (!activeLoader) return null;
+
+  return createElement(loaderMap[activeLoader]);
 };
 
 export default GlobalLoading;

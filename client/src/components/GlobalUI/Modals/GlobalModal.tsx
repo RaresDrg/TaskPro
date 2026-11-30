@@ -1,51 +1,44 @@
-import { createElement, type ComponentType } from "react";
+import { createElement, lazy, Suspense, type ComponentType } from "react";
 import type { ModalType } from "../../../types";
 import { useReduxState } from "../../../hooks";
-import {
-  BurgerMenuModal,
-  NeedHelpModal,
-  LogoutModal,
-  EditUserModal,
-  AddBoardModal,
-  EditBoardModal,
-  DeleteBoardModal,
-  AddColumnModal,
-  EditColumnModal,
-  DeleteColumnModal,
-  AddCardModal,
-  EditCardModal,
-  DeleteCardModal,
-  FiltersModal,
-} from ".";
-
-// todo: lazy
 
 const modalMap: Record<ModalType, ComponentType> = {
-  logoutModal: LogoutModal,
-  needHelpModal: NeedHelpModal,
-  editUserModal: EditUserModal,
-  burgerMenuModal: BurgerMenuModal,
-  filtersModal: FiltersModal,
-
+  logoutModal: lazy(() => import("./LogoutModal/LogoutModal.styled")),
+  needHelpModal: lazy(() => import("./NeedHelpModal/NeedHelpModal.styled")),
+  editUserModal: lazy(() => import("./EditUserModal/EditUserModal.styled")),
+  burgerMenuModal: lazy(
+    () => import("./BurgerMenuModal/BurgerMenuModal.styled"),
+  ),
+  filtersModal: lazy(() => import("./FiltersModal/FiltersModal.styled")),
   // Board
-  addBoardModal: AddBoardModal,
-  editBoardModal: EditBoardModal,
-  deleteBoardModal: DeleteBoardModal,
-
+  addBoardModal: lazy(() => import("./AddBoardModal/AddBoardModal.styled")),
+  editBoardModal: lazy(() => import("./EditBoardModal/EditBoardModal.styled")),
+  deleteBoardModal: lazy(
+    () => import("./DeleteBoardModal/DeleteBoardModal.styled"),
+  ),
   // Column
-  addColumnModal: AddColumnModal,
-  editColumnModal: EditColumnModal,
-  deleteColumnModal: DeleteColumnModal,
-
+  addColumnModal: lazy(() => import("./AddColumnModal/AddColumnModal.styled")),
+  editColumnModal: lazy(
+    () => import("./EditColumnModal/EditColumnModal.styled"),
+  ),
+  deleteColumnModal: lazy(
+    () => import("./DeleteColumnModal/DeleteColumnModal.styled"),
+  ),
   // Card
-  addCardModal: AddCardModal,
-  editCardModal: EditCardModal,
-  deleteCardModal: DeleteCardModal,
+  addCardModal: lazy(() => import("./AddCardModal/AddCardModal.styled")),
+  editCardModal: lazy(() => import("./EditCardModal/EditCardModal.styled")),
+  deleteCardModal: lazy(
+    () => import("./DeleteCardModal/DeleteCardModal.styled"),
+  ),
 };
 
 const GlobalModal = () => {
   const activeModal = useReduxState("selectActiveModal");
-  return activeModal ? createElement(modalMap[activeModal]) : null;
+  if (!activeModal) return null;
+
+  return (
+    <Suspense fallback={null}>{createElement(modalMap[activeModal])}</Suspense>
+  );
 };
 
 export default GlobalModal;

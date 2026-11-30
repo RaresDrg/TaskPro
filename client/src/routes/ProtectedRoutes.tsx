@@ -1,7 +1,12 @@
+import { lazy } from "react";
 import { Route, Navigate, Outlet } from "react-router-dom";
 import { useReduxState } from "../hooks";
 import { SharedLayout } from "../components";
-import { DashboardPage, BoardPage } from "../pages";
+
+const DashboardPage = lazy(
+  () => import("../pages/DashboardPage/DashboardPage.styled"),
+);
+const BoardPage = lazy(() => import("../pages/BoardPage/BoardPage.styled"));
 
 const ProtectedRoutesGuard = () => {
   const isLoggedIn = useReduxState("selectIsLoggedIn");

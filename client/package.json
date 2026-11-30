@@ -8,6 +8,9 @@
   "engines": {
     "node": "24.x"
   },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

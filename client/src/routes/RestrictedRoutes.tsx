@@ -1,6 +1,15 @@
+import { lazy } from "react";
 import { Route, Navigate, Outlet } from "react-router-dom";
 import { useReduxState } from "../hooks";
-import { HomePage, RegisterPage, LoginPage, ResetPasswordPage } from "../pages";
+
+const HomePage = lazy(() => import("../pages/HomePage/HomePage.styled"));
+const RegisterPage = lazy(
+  () => import("../pages/RegisterPage/RegisterPage.styled"),
+);
+const LoginPage = lazy(() => import("../pages/LoginPage/LoginPage.styled"));
+const ResetPasswordPage = lazy(
+  () => import("../pages/ResetPasswordPage/ResetPasswordPage.styled"),
+);
 
 const RestrictedRoutesGuard = () => {
   const isLoggedIn = useReduxState("selectIsLoggedIn");
