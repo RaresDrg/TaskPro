@@ -22,6 +22,7 @@ const BoardsList = ({ className, boards }: Props) => {
       block: "nearest",
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- prefersReducedMotion only picks the scroll behavior; the effect should run only when the active board changes
   }, [activeBoardId]);
 
   return (

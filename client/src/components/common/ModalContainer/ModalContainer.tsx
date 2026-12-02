@@ -18,6 +18,7 @@ const ModalContainer = ({ className, children }: Props) => {
     if (e.button === 0 && e.target === e.currentTarget) closeModal();
   }
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- React Compiler memoizes handleKeyDown, so the listener is re-attached only when it actually changes
   function handleKeyDown(e: KeyboardEvent) {
     if (activeLoader) {
       e.preventDefault();

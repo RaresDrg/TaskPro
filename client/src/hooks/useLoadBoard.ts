@@ -37,6 +37,7 @@ const useLoadBoard = () => {
     });
 
     return () => setError(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `board` is only an "already loaded" guard; the effect must re-run only when boardId changes
   }, [boardId, dispatch, navigate]);
 
   return {

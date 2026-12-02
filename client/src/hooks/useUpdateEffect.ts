@@ -14,6 +14,7 @@ const useUpdateEffect = (effect: EffectCallback, depsList: DependencyList) => {
       return;
     }
     return effect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- deps are provided by the caller
   }, depsList);
 };
 

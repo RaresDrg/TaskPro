@@ -43,6 +43,7 @@ const useGoogleAuth = () => {
         onFinally: () => removeParam("googleAuthSuccess"),
       });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- dispatch is stable; the effect must re-run only when the Google auth URL params change
   }, [authHasFailed, validationToken]);
 };
 
