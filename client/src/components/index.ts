@@ -6,6 +6,7 @@ export { default as BurgerMenuBtn } from "./BurgerMenuBtn/BurgerMenuBtn.styled";
 export { default as CardItem } from "./CardItem/CardItem.styled";
 export { default as CardsList } from "./CardsList/CardsList.styled";
 export { default as ColumnsList } from "./ColumnsList/ColumnsList.styled";
+export { default as ErrorBoundary } from "./ErrorBoundary/ErrorBoundary.styled";
 export { default as FilterBtn } from "./FilterBtn/FilterBtn.styled";
 export { default as GlobalUI } from "./GlobalUI/GlobalUI";
 export { default as Header } from "./Header/Header.styled";

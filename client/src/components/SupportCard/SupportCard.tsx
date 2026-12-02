@@ -6,7 +6,7 @@ type Props = {
 };
 
 const SupportCard = ({ className }: Props) => {
-  const { openModal } = useModal();
+  const { openModal, preloadModal } = useModal();
 
   return (
     <div className={className}>
@@ -16,7 +16,11 @@ const SupportCard = ({ className }: Props) => {
       </p>
       <div>
         <span aria-hidden="true">╰┈➤</span>
-        <button type="button" onClick={() => openModal("needHelpModal")}>
+        <button
+          type="button"
+          onClick={() => openModal("needHelpModal")}
+          {...preloadModal("needHelpModal")}
+        >
           <span>Need help</span>
           <Icon name="icon-helpCircle" />
         </button>

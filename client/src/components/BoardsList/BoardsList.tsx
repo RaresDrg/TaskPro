@@ -10,7 +10,7 @@ type Props = {
 };
 
 const BoardsList = ({ className, boards }: Props) => {
-  const { openModal } = useModal();
+  const { openModal, preloadModal } = useModal();
   const { prefersReducedMotion } = useMediaQueries();
   const board = useReduxState("selectBoard");
 
@@ -37,6 +37,7 @@ const BoardsList = ({ className, boards }: Props) => {
               <button
                 type="button"
                 onClick={() => openModal("editBoardModal")}
+                {...preloadModal("editBoardModal")}
                 title="Edit board"
                 aria-label="Edit board"
               >
@@ -45,6 +46,7 @@ const BoardsList = ({ className, boards }: Props) => {
               <button
                 type="button"
                 onClick={() => openModal("deleteBoardModal")}
+                {...preloadModal("deleteBoardModal")}
                 title="Delete board"
                 aria-label="Delete board"
               >

@@ -7,7 +7,7 @@ type Props = {
 };
 
 const MyBoards = ({ className }: Props) => {
-  const { openModal } = useModal();
+  const { openModal, preloadModal } = useModal();
   const boardsList = useReduxState("selectBoardsList");
   const hasBoards = boardsList && boardsList.length > 0;
 
@@ -19,6 +19,7 @@ const MyBoards = ({ className }: Props) => {
         <button
           type="button"
           onClick={() => openModal("addBoardModal")}
+          {...preloadModal("addBoardModal")}
           title="Add a board"
           aria-label="Add a board"
         >

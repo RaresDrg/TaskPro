@@ -14,7 +14,7 @@ type Props = {
 
 const CardItem = ({ className, card, index, columnId }: Props) => {
   const dispatch = useAppDispatch();
-  const { openModal } = useModal();
+  const { openModal, preloadModal } = useModal();
 
   const { ref } = useSortable({
     id: card.id,
@@ -55,6 +55,7 @@ const CardItem = ({ className, card, index, columnId }: Props) => {
               dispatch(setCard(card));
               openModal("editCardModal");
             }}
+            {...preloadModal("editCardModal")}
             title="Edit card"
             aria-label="Edit card"
           >
@@ -66,6 +67,7 @@ const CardItem = ({ className, card, index, columnId }: Props) => {
               dispatch(setCard(card));
               openModal("deleteCardModal");
             }}
+            {...preloadModal("deleteCardModal")}
             title="Delete card"
             aria-label="Delete card"
           >

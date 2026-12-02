@@ -6,7 +6,7 @@ type Props = {
 };
 
 const FilterBtn = ({ className }: Props) => {
-  const { openModal } = useModal();
+  const { openModal, preloadModal } = useModal();
   const filter = useReduxState("selectFilter");
 
   return (
@@ -14,6 +14,7 @@ const FilterBtn = ({ className }: Props) => {
       type="button"
       className={className}
       onClick={() => openModal("filtersModal")}
+      {...preloadModal("filtersModal")}
       aria-label={filter ? `Filters: ${filter}` : "Filters"}
     >
       <Icon name="icon-filter" />

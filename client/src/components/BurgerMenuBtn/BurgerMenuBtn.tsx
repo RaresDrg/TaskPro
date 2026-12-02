@@ -6,13 +6,14 @@ type Props = {
 };
 
 const BurgerMenuBtn = ({ className }: Props) => {
-  const { openModal } = useModal();
+  const { openModal, preloadModal } = useModal();
 
   return (
     <button
       className={className}
       type="button"
       onClick={() => openModal("burgerMenuModal")}
+      {...preloadModal("burgerMenuModal")}
       title="Open sidebar menu"
       aria-label="Open sidebar menu"
     >

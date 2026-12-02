@@ -6,13 +6,14 @@ type Props = {
 };
 
 const LogoutBtn = ({ className }: Props) => {
-  const { openModal } = useModal();
+  const { openModal, preloadModal } = useModal();
 
   return (
     <button
       type="button"
       className={className}
       onClick={() => openModal("logoutModal")}
+      {...preloadModal("logoutModal")}
     >
       <Icon name="icon-logout" />
       <span>Log out</span>

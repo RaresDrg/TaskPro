@@ -7,7 +7,7 @@ type Props = {
 
 const DashboardPage = ({ className }: Props) => {
   const boardsList = useReduxState("selectBoardsList");
-  const { openModal } = useModal();
+  const { openModal, preloadModal } = useModal();
 
   return (
     <Section className={className}>
@@ -21,7 +21,11 @@ const DashboardPage = ({ className }: Props) => {
         ) : (
           <p>
             Before starting your project, it is essential{" "}
-            <button type="button" onClick={() => openModal("addBoardModal")}>
+            <button
+              type="button"
+              onClick={() => openModal("addBoardModal")}
+              {...preloadModal("addBoardModal")}
+            >
               to create a board
             </button>{" "}
             to visualize and track all the necessary tasks and milestones. This

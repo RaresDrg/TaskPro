@@ -1,5 +1,6 @@
 import useAppDispatch from "./useAppDispatch";
 import { setActiveModal } from "../redux/general/actions";
+import { preloadModal } from "../components/GlobalUI/Modals/modalLoaders";
 import type { ModalType } from "../types";
 
 const useModal = () => {
@@ -30,7 +31,7 @@ const useModal = () => {
     dispatch(setActiveModal(modal));
   }
 
-  return { openModal, closeModal };
+  return { openModal, closeModal, preloadModal };
 };
 
 export default useModal;

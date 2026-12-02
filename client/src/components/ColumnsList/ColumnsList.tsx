@@ -11,7 +11,7 @@ type Props = {
 
 const ColumnsList = ({ className, columns }: Props) => {
   const dispatch = useAppDispatch();
-  const { openModal } = useModal();
+  const { openModal, preloadModal } = useModal();
   const filter = useReduxState("selectFilter");
 
   return (
@@ -35,6 +35,7 @@ const ColumnsList = ({ className, columns }: Props) => {
                     dispatch(setColumn(column));
                     openModal("editColumnModal");
                   }}
+                  {...preloadModal("editColumnModal")}
                   title="Edit column"
                   aria-label="Edit column"
                 >
@@ -46,6 +47,7 @@ const ColumnsList = ({ className, columns }: Props) => {
                     dispatch(setColumn(column));
                     openModal("deleteColumnModal");
                   }}
+                  {...preloadModal("deleteColumnModal")}
                   title="Delete column"
                   aria-label="Delete column"
                 >
@@ -62,6 +64,7 @@ const ColumnsList = ({ className, columns }: Props) => {
                 dispatch(setColumn(column));
                 openModal("addCardModal");
               }}
+              {...preloadModal("addCardModal")}
             />
           </li>
         );

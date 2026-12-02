@@ -9,7 +9,7 @@ type Props = {
 const UserInfo = ({ className }: Props) => {
   const userName = useReduxState("selectUserName");
   const userProfilePhotoID = useReduxState("selectUserProfilePhotoID");
-  const { openModal } = useModal();
+  const { openModal, preloadModal } = useModal();
 
   return (
     <div className={className}>
@@ -18,6 +18,7 @@ const UserInfo = ({ className }: Props) => {
         type="button"
         className="profile-photo"
         onClick={() => openModal("editUserModal")}
+        {...preloadModal("editUserModal")}
         title="Edit user profile"
         aria-label="Edit user profile"
       >
