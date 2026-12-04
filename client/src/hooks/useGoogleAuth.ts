@@ -9,7 +9,7 @@ const useGoogleAuth = () => {
   const dispatch = useAppDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const authHasFailed = searchParams.has("googleAuthFailed");
+  const googleAuthError = searchParams.get("googleAuthFailed");
   const validationToken = searchParams.get("googleAuthSuccess");
 
   function removeParam(name: "googleAuthFailed" | "googleAuthSuccess") {
@@ -22,13 +22,17 @@ const useGoogleAuth = () => {
     );
   }
 
-  function notifyFailedAuth() {
-    notify.error("Google authentication failed. Please try again.");
+  function notifyFailedAuth(reason?: string) {
+    notify.error(
+      reason === "too-many-requests"
+        ? "Too many Google sign-in attempts. Please try again later."
+        : "Google authentication failed. Please try again.",
+    );
   }
 
   useEffect(() => {
-    if (authHasFailed) {
-      notifyFailedAuth();
+    if (googleAuthError) {
+      notifyFailedAuth(googleAuthError);
       removeParam("googleAuthFailed");
     } else if (validationToken) {
       handleRequestFlow({
@@ -43,8 +47,8 @@ const useGoogleAuth = () => {
         onFinally: () => removeParam("googleAuthSuccess"),
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- dispatch is stable; the effect must re-run only when the Google auth URL params change
-  }, [authHasFailed, validationToken]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the effect must re-run only when the Google auth URL params change
+  }, [googleAuthError, validationToken]);
 };
 
 export default useGoogleAuth;

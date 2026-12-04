@@ -27,6 +27,14 @@ function createLimiter(options: Parameters<typeof rateLimit>[0]) {
 const LIMITERS = {
   registerLimiter: createLimiter({ windowMs: 10 * 60 * 1000, limit: 5 }),
   loginLimiter: createLimiter({ windowMs: 15 * 60 * 1000, limit: 10 }),
+  googleCallbackLimiter: createLimiter({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    handler: (_req, res) =>
+      res.redirect(
+        `${envVariables.CLIENT_URL}?googleAuthFailed=too-many-requests`,
+      ),
+  }),
   forgotPasswordLimiter: createLimiter({ windowMs: 30 * 60 * 1000, limit: 5 }),
   supportLimiter: createLimiter({ windowMs: 60 * 60 * 1000, limit: 5 }),
   profilePhotoLimiter: createLimiter({ windowMs: 10 * 60 * 1000, limit: 10 }),
@@ -57,6 +65,8 @@ const rateLimitMiddleware: RequestHandler = (req, res, next) => {
       return LIMITERS.registerLimiter(req, res, next);
     case "POST /api/auth/login":
       return LIMITERS.loginLimiter(req, res, next);
+    case "GET /api/auth/google/callback":
+      return LIMITERS.googleCallbackLimiter(req, res, next);
     case "POST /api/auth/forgot-password":
       return LIMITERS.forgotPasswordLimiter(req, res, next);
     case "POST /api/support":

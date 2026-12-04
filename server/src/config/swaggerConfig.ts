@@ -91,10 +91,10 @@ const swaggerSpec = swaggerJsdoc({
               <br>
               <ul>
                 <li>
-                  <b>Success:</b> a temporary, one-time validation token (15 min) in the query string: <b><i>"...?googleAuthSuccess=&lt;ValidationToken&gt;"</i></b>
+                  <b>Success:</b> a temporary, one-time validation token <b>(15 min)</b> in the query string: <b><i>"...?googleAuthSuccess=&lt;validationToken&gt;"</i></b>
                 </li>
                 <li>
-                  <b>Failure:</b> an error flag in the query string: <b><i>"...?googleAuthFailed"</i></b>
+                  <b>Failure:</b> an error reason in the query string: <b><i>"...?googleAuthFailed=&lt;reason&gt;"</i></b>, where the reason is either <b>invalid-authentication</b> (sign-in failed) or <b>too-many-requests</b> (rate limit exceeded: <b>10 req / 15 min</b>)
                 </li>
               </ul>
             </li>
