@@ -19,6 +19,13 @@ const HomePage = ({ className }: Props) => {
           <b>TaskPro</b> — Don't wait, start achieving your goals now!
         </h1>
         <AuthGroup />
+        <button
+          onClick={() => {
+            throw new Error("Sentry test client");
+          }}
+        >
+          Test Sentry
+        </button>
       </Container>
     </Section>
   );

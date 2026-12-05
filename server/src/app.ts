@@ -24,6 +24,11 @@ app.use(rateLimitMiddleware);
 app.use(bodyProcessingMiddleware);
 app.use(cookieParserMiddleware);
 app.use(rootRouter);
+
+app.get("/api/sentry-test", () => {
+  throw new Error("Sentry test server");
+});
+
 app.use(missingRouteMiddleware);
 app.use(errorMiddleware);
 
