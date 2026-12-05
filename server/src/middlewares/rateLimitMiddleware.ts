@@ -1,9 +1,9 @@
 import type { RequestHandler } from "express";
-import { rateLimit } from "express-rate-limit";
-import { getClientIp, createError } from "../utils/index.js";
+import { rateLimit, type Options } from "express-rate-limit";
+import { getClientIp, createError, normalizePath } from "../utils/index.js";
 import { envVariables } from "../config/index.js";
 
-function createLimiter(options: Parameters<typeof rateLimit>[0]) {
+function createLimiter(options: Partial<Options>) {
   return rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
@@ -51,7 +51,7 @@ const EXCLUDED_FROM_LIMITING = [
 const rateLimitMiddleware: RequestHandler = (req, res, next) => {
   if (envVariables.IN_DEVELOPMENT) return next();
 
-  const path = req.path.toLowerCase().replace(/\/+$/, "") || "/";
+  const path = normalizePath(req.path);
 
   const isExcluded = EXCLUDED_FROM_LIMITING.some((rule) => {
     return rule.prefix

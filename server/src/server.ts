@@ -1,3 +1,5 @@
+import * as Sentry from "@sentry/node";
+import { reportError } from "./utils/index.js";
 import mongoose from "mongoose";
 import app from "./app.js";
 import { envVariables } from "./config/index.js";
@@ -11,8 +13,8 @@ import { envVariables } from "./config/index.js";
       console.log(`✅ [Server] Listening on port: ${envVariables.PORT}`),
     );
   } catch (error) {
-    console.error("❌ [Startup] Failed to initialize");
-    console.error(error);
+    reportError(error, "❌ [Startup] Failed to initialize");
+    await Sentry.flush(2000);
     process.exit(1);
   }
 })();

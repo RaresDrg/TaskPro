@@ -10,7 +10,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "start": "cross-env NODE_ENV=production node dist/server.js",
+    "start": "cross-env NODE_ENV=production node --import ./dist/instrument.js dist/server.js",
     "dev": "cross-env NODE_ENV=development tsx watch --inspect src/server.ts",
     "tscheck": "tsc --noEmit",
     "lint": "eslint src",
@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@getbrevo/brevo": "^6.2.0",
+    "@sentry/node": "^11.23.0",
     "bcrypt": "^6.0.0",
     "cloudinary": "^2.11.0",
     "cookie-parser": "^1.4.7",

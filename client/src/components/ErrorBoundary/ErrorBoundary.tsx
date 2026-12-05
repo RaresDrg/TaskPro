@@ -9,7 +9,9 @@ type Props = {
 const ErrorBoundary = ({ className, children }: Props) => {
   return (
     <ReactErrorBoundary
-      onError={(error) => console.error(error)}
+      onError={(error) => {
+        if (import.meta.env.DEV) console.error(error);
+      }}
       fallback={
         <div className={className} role="alert">
           <h1>Something went wrong</h1>

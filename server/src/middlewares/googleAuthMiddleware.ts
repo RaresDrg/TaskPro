@@ -3,8 +3,12 @@ import { Types } from "mongoose";
 import passport from "passport";
 import { Strategy } from "passport-google-oauth20";
 import { userService } from "../services/index.js";
-import { handleValidationSession, uploadProfilePhoto } from "../utils/index.js";
 import { envVariables } from "../config/index.js";
+import {
+  handleValidationSession,
+  uploadProfilePhoto,
+  reportError,
+} from "../utils/index.js";
 
 passport.use(
   new Strategy(
@@ -72,8 +76,7 @@ const googleAuthMiddleware: {
           `${envVariables.CLIENT_URL}?googleAuthSuccess=${validationToken}`,
         );
       } catch (error) {
-        console.error("❌ [Google] Auth failed");
-        console.error(error);
+        reportError(error, "❌ [Google] Auth failed");
         res.redirect(
           `${envVariables.CLIENT_URL}?googleAuthFailed=invalid-authentication`,
         );

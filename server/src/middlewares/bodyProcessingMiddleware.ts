@@ -1,12 +1,14 @@
 import { json, type RequestHandler } from "express";
 import { JSON_BODY_LIMIT } from "../constants/index.js";
-import { createError } from "../utils/index.js";
+import { createError, normalizePath } from "../utils/index.js";
 
 const EXCLUDED_ENDPOINTS = [{ method: "PATCH", path: "/api/users/profile" }];
 
 const validateJsonContentType: RequestHandler = (req, _res, next) => {
+  const path = normalizePath(req.path);
+
   const isExcluded = EXCLUDED_ENDPOINTS.some(
-    (endpoint) => endpoint.method === req.method && endpoint.path === req.path,
+    (endpoint) => endpoint.method === req.method && endpoint.path === path,
   );
   if (isExcluded) return next();
 

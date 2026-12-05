@@ -4,10 +4,11 @@ import { getClientIp } from "../utils/index.js";
 import { envVariables } from "../config/index.js";
 
 morgan.token("client-ip", (req: Request) => getClientIp(req));
+morgan.token("request-id", (req: Request) => req.id);
 
 const LOGGER_FORMAT = envVariables.IN_DEVELOPMENT
   ? "dev"
-  : ':client-ip - - [:date[clf]] ":method :url HTTP/:http-version" :status :res[content-length] ":referrer" ":user-agent"';
+  : ':client-ip - - [:date[clf]] ":method :url HTTP/:http-version" :status :res[content-length] ":referrer" ":user-agent" request-id=:request-id';
 
 const EXCLUDED_FROM_LOGS = [
   { method: "GET", path: "/health-check", agent: "Render" },

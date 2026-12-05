@@ -9,4 +9,5 @@ export { default as loggerMiddleware } from "./loggerMiddleware.js";
 export { default as missingRouteMiddleware } from "./missingRouteMiddleware.js";
 export { default as profilePhotoMiddleware } from "./profilePhotoMiddleware.js";
 export { default as rateLimitMiddleware } from "./rateLimitMiddleware.js";
+export { default as requestIdMiddleware } from "./requestIdMiddleware.js";
 export { default as validationSessionMiddleware } from "./validationSessionMiddleware.js";

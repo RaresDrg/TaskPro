@@ -5,6 +5,7 @@ declare global {
   namespace Express {
     interface Request {
       rateLimit?: RateLimitInfo;
+      id: string;
     }
     interface User extends BaseUser {
       authMethod: UserType["authMethod"];

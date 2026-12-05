@@ -10,11 +10,13 @@ import {
   loggerMiddleware,
   missingRouteMiddleware,
   rateLimitMiddleware,
+  requestIdMiddleware,
 } from "./middlewares/index.js";
 
 const app = express();
 
 app.use(corsMiddleware);
+app.use(requestIdMiddleware);
 app.use(loggerMiddleware);
 app.use(helmet());
 app.use(disableCacheMiddleware);

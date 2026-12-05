@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler } from "express";
 import type { ResponseError } from "../types/index.js";
-import { sendFailureResponse } from "../utils/index.js";
+import { sendFailureResponse, reportError } from "../utils/index.js";
 import { JSON_BODY_LIMIT, PROFILE_PHOTO_MAX_SIZE } from "../constants/index.js";
 
 const errorMiddleware: ErrorRequestHandler = (error, _req, res, _next) => {
@@ -30,8 +30,7 @@ const errorMiddleware: ErrorRequestHandler = (error, _req, res, _next) => {
       } else {
         statusCode = 500;
         message = "Internal server error";
-        console.error("❌ [Syntax Error]");
-        console.error(error);
+        reportError(error, "❌ [Syntax Error]");
       }
       break;
     case "UnauthorizedError":
@@ -73,8 +72,7 @@ const errorMiddleware: ErrorRequestHandler = (error, _req, res, _next) => {
     default:
       statusCode = 500;
       message = "Internal server error";
-      console.error("❌ [Unhandled error]");
-      console.error(error);
+      reportError(error, "❌ [Unhandled error]");
   }
 
   sendFailureResponse(res, statusCode, message);

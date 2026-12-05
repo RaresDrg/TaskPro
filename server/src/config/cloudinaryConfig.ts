@@ -1,4 +1,5 @@
 import { createError } from "../utils/createError.js";
+import { reportError } from "../utils/reportError.js";
 import {
   v2 as cloudinary,
   type UploadApiOptions,
@@ -26,8 +27,7 @@ async function uploadOnCloudinary({ source, options }: UploadData) {
 
     return await cloudinary.uploader.upload(source.url, options);
   } catch (error) {
-    console.error("❌ [Cloudinary] Upload failed");
-    console.error(error);
+    reportError(error, "❌ [Cloudinary] Upload failed");
     throw createError("BadGatewayError");
   }
 }

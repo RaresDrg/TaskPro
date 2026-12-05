@@ -1,6 +1,7 @@
 import { BrevoClient } from "@getbrevo/brevo";
 import { BREVO_API_KEY, CLIENT_URL } from "./envConfig.js";
 import { createError } from "../utils/createError.js";
+import { reportError } from "../utils/reportError.js";
 import type { UserType } from "../types/index.js";
 
 type EmailVariant =
@@ -43,8 +44,7 @@ async function sendEmail(options: EmailOptions) {
       tags: [`TaskPro_${options.type}`],
     });
   } catch (error) {
-    console.error("❌ [Brevo] Email not sent");
-    console.error(error);
+    reportError(error, "❌ [Brevo] Email not sent");
     throw createError("BadGatewayError");
   }
 }
