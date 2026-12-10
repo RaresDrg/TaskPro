@@ -15,6 +15,10 @@
     "tscheck": "tsc --noEmit",
     "lint": "eslint src",
     "format": "prettier --write src",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "tscheck:test": "tsc -p tsconfig.test.json",
+    "lint:test": "eslint tests",
     "create-env": "(echo CLIENT_URL=&& echo SERVER_URL=&& echo DB_URI=&& echo GOOGLE_CLIENT_ID=&& echo GOOGLE_CLIENT_SECRET=&& echo SALT_ROUNDS=&& echo RANDOM_BYTES_LENGTH=&& echo COOKIE_PARSER_SECRET=&& echo BREVO_API_KEY=&& echo CLOUDINARY_URL=) > .env"
   },
   "dependencies": {
@@ -50,13 +54,17 @@
     "@types/node": "^24.19.2",
     "@types/passport": "^1.0.17",
     "@types/passport-google-oauth20": "^2.0.17",
+    "@types/supertest": "^7.2.1",
     "@types/swagger-jsdoc": "^6.0.4",
     "@types/swagger-ui-express": "^4.1.8",
     "eslint": "^10.12.0",
     "eslint-config-prettier": "^10.1.8",
+    "mongodb-memory-server": "^11.4.0",
     "prettier": "^3.9.10",
+    "supertest": "^7.3.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.71.2"
+    "typescript-eslint": "^8.71.2",
+    "vitest": "^5.1.2"
   }
 }
